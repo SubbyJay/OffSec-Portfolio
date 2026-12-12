@@ -60,7 +60,7 @@ Status: ⏳ not started · 🔄 in progress · ✅ proven & written up
 
 | # | Vulnerability | Class (CWE/OWASP) | Writeup | Status |
 |---|---|---|---|---|
-| 1 | SQL injection in login | CWE-89 / API8, A03 | Day-02 | ⏳ |
+| 1 | SQL injection in login | CWE-89 / API8, A03 | Day-02 | ✅ |
 | 2 | SQLi in biller / merchant lookups | CWE-89 | Day-02/12/14 | ⏳ |
 | 3 | Weak 3-digit PIN password reset | CWE-640 / A07 | Day-03 | ⏳ |
 | 4 | Username enumeration | CWE-204 | Day-03 | ⏳ |
@@ -87,8 +87,8 @@ Status: ⏳ not started · 🔄 in progress · ✅ proven & written up
 | 25 | Predictable card numbers / auth codes | CWE-330 | Day-13 | ⏳ |
 | 26 | Client-controlled currency conversion | CWE-602 | Day-13 | ⏳ |
 | 27 | Predictable reference numbers (bills) | CWE-330 | Day-14 | ⏳ |
-| 28 | Info disclosure (`/debug/users`, `/.env`, errors) | CWE-200/209 | Day-01/02 | ⏳ |
-| 29 | Plaintext password storage | CWE-256 | Day-02 | ⏳ |
+| 28 | Info disclosure (`/debug/users`, `/.env`, errors) | CWE-200/209 | Day-01/02 | ✅ |
+| 29 | Plaintext password storage | CWE-256 | Day-01/02 | ✅ |
 | 30 | AI prompt injection | CWE-77 / LLM01 | Day-15 | ⏳ |
 | 31 | AI role override / system-prompt leak | LLM01/LLM07 | Day-15 | ⏳ |
 | 32 | AI-assisted unauthorized data access | CWE-862 / LLM06 | Day-16 | ⏳ |

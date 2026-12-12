@@ -5,7 +5,7 @@
 
 ![Focus](https://img.shields.io/badge/Focus-Offensive%20Security-red?style=for-the-badge&logo=hackthebox&logoColor=white)
 ![Status](https://img.shields.io/badge/Status-In%20Progress-yellow?style=for-the-badge)
-![Days](https://img.shields.io/badge/Writeups-1%2F17-blue?style=for-the-badge)
+![Days](https://img.shields.io/badge/Writeups-2%2F17-blue?style=for-the-badge)
 ![Python](https://img.shields.io/badge/Python-3.x-3776AB?style=for-the-badge&logo=python&logoColor=white)
 
 > *"The best way to understand how to defend systems is to learn how to attack them — ethically and responsibly."*
@@ -25,8 +25,8 @@ testable applications**. Each writeup shows a real finding end to end: how I fou
 root cause, the fix a developer would ship, and how a defender would detect it.
 
 **⚡ Start here — my strongest writeups:**
-1. [Day-01 — Recon → unauthenticated disclosure of all user credentials & the JWT signing secret](./Day-01/README.md)
-2. _TBD — e.g. SQL injection → auth bypass on the login endpoint_
+1. [Day-02 — SQL injection → authentication bypass on `/login`](./Day-02/README.md)
+2. [Day-01 — Recon → unauthenticated disclosure of all user credentials & the JWT signing secret](./Day-01/README.md)
 3. _TBD — e.g. Prompt injection → unauthorized data access via the AI agent_
 
 ---
@@ -54,7 +54,7 @@ proven and written up — the dates matter less than the evidence.
 | # | Topic | Vuln-bank surface | Status | Report |
 |---|-------|-------------------|--------|--------|
 | 01 | Environment setup & recon | Endpoint mapping + unauth secrets disclosure | ✅ | [View](./Day-01/README.md) |
-| 02 | SQL injection → auth bypass | `/login`, biller & merchant lookups | ⏳ | [View](./Day-02/README.md) |
+| 02 | SQL injection → auth bypass | `/login` (biller & merchant lookups pending) | ✅ | [View](./Day-02/README.md) |
 | 03 | Weak password reset | 3-digit PIN brute force (`/api/v*/reset-password`) | ⏳ | [View](./Day-03/README.md) |
 | 04 | JWT & session flaws | Weak secret, no expiry, localStorage, claim tampering | ⏳ | [View](./Day-04/README.md) |
 | 05 | BOLA / IDOR | `/transactions/<acct>`, cards, bill-payment history | ⏳ | [View](./Day-05/README.md) |
@@ -85,7 +85,7 @@ Rows are added **only when a committed writeup proves them.**
 
 | Category | Skills |
 |---|---|
-| 🌐 Web & API | Recon, endpoint mapping, info-disclosure, CORS review *(Day-01)* |
+| 🌐 Web & API | Recon, info-disclosure, **SQLi auth bypass**, error-based injection *(Days 01–02)* |
 | 🤖 AI / LLM red team | AI config/recon analysis *(Day-01; attacks Days 15–16)* |
 | 🔎 GraphQL | _added as findings land_ |
 | 🐍 Scripting | Python recon prober w/ argparse, rate-limiting *(Day-01)* |
