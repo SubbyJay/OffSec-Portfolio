@@ -64,9 +64,9 @@ Status: ⏳ not started · 🔄 in progress · ✅ proven & written up
 | 2 | SQLi in biller / merchant lookups | CWE-89 | Day-02/12/14 | ⏳ |
 | 3 | Weak 3-digit PIN password reset (+ v1 PIN leak) | CWE-640/307 / A07 | Day-03 | ✅ |
 | 4 | Username enumeration | CWE-204 | Day-03 | ⏳ |
-| 5 | Weak JWT / weak secret | CWE-347 | Day-04 | ⏳ |
-| 6 | No token expiry / server-side invalidation | CWE-613 | Day-04 | ⏳ |
-| 7 | Token in localStorage / URL | CWE-522 | Day-04 | ⏳ |
+| 5 | Weak JWT / weak secret | CWE-347 | Day-04 | ✅ |
+| 6 | No token expiry / server-side invalidation | CWE-613 | Day-04 | ✅ |
+| 7 | Token in localStorage / URL | CWE-522 | Day-04/10 | ⏳ |
 | 8 | BOLA — transaction history | API1 | Day-05 | ⏳ |
 | 9 | BOLA — virtual cards & bill history | API1 | Day-05/13/14 | ⏳ |
 | 10 | Mass assignment — privilege escalation | API6 / A08 | Day-06 | ⏳ |

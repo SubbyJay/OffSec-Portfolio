@@ -5,7 +5,7 @@
 
 ![Focus](https://img.shields.io/badge/Focus-Offensive%20Security-red?style=for-the-badge&logo=hackthebox&logoColor=white)
 ![Status](https://img.shields.io/badge/Status-In%20Progress-yellow?style=for-the-badge)
-![Days](https://img.shields.io/badge/Writeups-3%2F17-blue?style=for-the-badge)
+![Days](https://img.shields.io/badge/Writeups-4%2F17-blue?style=for-the-badge)
 ![Python](https://img.shields.io/badge/Python-3.x-3776AB?style=for-the-badge&logo=python&logoColor=white)
 
 > *"The best way to understand how to defend systems is to learn how to attack them — ethically and responsibly."*
@@ -56,7 +56,7 @@ proven and written up — the dates matter less than the evidence.
 | 01 | Environment setup & recon | Endpoint mapping + unauth secrets disclosure | ✅ | [View](./Day-01/README.md) |
 | 02 | SQL injection → auth bypass | `/login` (biller & merchant lookups pending) | ✅ | [View](./Day-02/README.md) |
 | 03 | Weak password reset | 3-digit PIN brute force + PIN leak → ATO | ✅ | [View](./Day-03/README.md) |
-| 04 | JWT & session flaws | Weak secret, no expiry, localStorage, claim tampering | ⏳ | [View](./Day-04/README.md) |
+| 04 | JWT & session flaws | Token forgery via leaked secret, no expiry | ✅ | [View](./Day-04/README.md) |
 | 05 | BOLA / IDOR | `/transactions/<acct>`, cards, bill-payment history | ⏳ | [View](./Day-05/README.md) |
 | 06 | Mass assignment / BOPLA | Privilege escalation, card-limit & exchange-rate tampering | ⏳ | [View](./Day-06/README.md) |
 | 07 | Transaction logic & race conditions | Negative transfers, concurrent balance updates | ⏳ | [View](./Day-07/README.md) |
@@ -85,7 +85,7 @@ Rows are added **only when a committed writeup proves them.**
 
 | Category | Skills |
 |---|---|
-| 🌐 Web & API | Recon, info-disclosure, **SQLi auth bypass**, **account takeover**, auth brute-force *(Days 01–03)* |
+| 🌐 Web & API | Recon, info-disclosure, **SQLi auth bypass**, **account takeover**, **JWT forgery**, auth brute-force *(Days 01–04)* |
 | 🤖 AI / LLM red team | AI config/recon analysis *(Day-01; attacks Days 15–16)* |
 | 🔎 GraphQL | _added as findings land_ |
 | 🐍 Scripting | Python recon prober w/ argparse, rate-limiting *(Day-01)* |
