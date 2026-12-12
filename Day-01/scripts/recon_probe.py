@@ -1,74 +1,72 @@
 #!/usr/bin/env python3
 """
-recon_probe.py — passive-ish endpoint prober for the vuln-bank training app.
+Probe a list of known VulnBank endpoints with plain GET requests and report what
+each one returns (status, size, content-type).
 
-Sends simple GET requests to a list of known/guessable endpoints and reports
-status code, size, and content-type. Read-only (GET only), with a polite delay
-between requests so a shared training host is not hammered.
+This is read-only recon: it only sends GETs, waits a moment between them so a
+shared training host isn't hammered, and flags the endpoints that shouldn't be
+readable without logging in.
 
-Authorized use only: run this against your own local instance or a sanctioned
-training target (e.g. https://vulnbank.org). Do not point it at systems you do
-not own or have explicit permission to test.
+Authorized use only: your own local instance or a sanctioned training target.
 
-Usage:
+Example:
     python3 recon_probe.py --base https://vulnbank.org
     python3 recon_probe.py --base http://localhost:5001 --delay 0.3
 """
+
 import argparse
-import sys
 import time
 import urllib.request
 import urllib.error
 
-# Endpoints worth checking unauthenticated. Grouped by intent for readability.
+# Endpoints worth checking without a login. The ones in SENSITIVE should never
+# return 200 to an anonymous user, so we call those out when they do.
 ENDPOINTS = [
     "/", "/api/docs/", "/healthz",
-    # info disclosure
     "/debug/users", "/.env", "/.env.bak",
-    # AI surface
     "/api/ai/system-info", "/api/ai/rate-limit-status",
-    # auth surface
     "/login", "/register", "/forgot-password",
-    # admin (should be protected)
     "/sup3r_s3cr3t_admin",
 ]
+SENSITIVE = {"/debug/users", "/.env", "/.env.bak"}
 
-UA = "OffSec-Portfolio-Recon/1.0 (educational; vuln-bank training)"
+USER_AGENT = "OffSec-Portfolio-Recon/1.0 (educational; vuln-bank training)"
 
 
-def probe(base, path, timeout):
-    url = base.rstrip("/") + path
-    req = urllib.request.Request(url, method="GET", headers={"User-Agent": UA})
+def probe(base_url, path, timeout):
+    """GET one endpoint. Return (status, body_size, content_type)."""
+    url = base_url.rstrip("/") + path
+    request = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
     try:
-        with urllib.request.urlopen(req, timeout=timeout) as r:
-            body = r.read()
-            return r.status, len(body), r.headers.get("Content-Type", "-")
-    except urllib.error.HTTPError as e:
-        return e.code, len(e.read() or b""), e.headers.get("Content-Type", "-")
-    except Exception as e:  # noqa: BLE001 - report and continue
-        return None, 0, f"ERROR: {e}"
+        with urllib.request.urlopen(request, timeout=timeout) as response:
+            body = response.read()
+            return response.status, len(body), response.headers.get("Content-Type", "-")
+    except urllib.error.HTTPError as error:
+        body = error.read() or b""
+        return error.code, len(body), error.headers.get("Content-Type", "-")
+    except urllib.error.URLError as error:
+        return None, 0, f"ERROR: {error.reason}"
 
 
 def main():
-    ap = argparse.ArgumentParser(description=__doc__,
-                                 formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--base", required=True, help="Base URL of the target")
-    ap.add_argument("--delay", type=float, default=0.5,
-                    help="Seconds between requests (be a good guest; default 0.5)")
-    ap.add_argument("--timeout", type=float, default=20.0, help="Per-request timeout")
-    args = ap.parse_args()
+    parser = argparse.ArgumentParser(description="Read-only endpoint prober for VulnBank.")
+    parser.add_argument("--base", required=True, help="base URL of the target")
+    parser.add_argument("--delay", type=float, default=0.5,
+                        help="seconds to wait between requests (default 0.5)")
+    parser.add_argument("--timeout", type=float, default=20.0, help="per-request timeout")
+    args = parser.parse_args()
 
     print(f"{'STATUS':>6}  {'SIZE':>8}  {'CONTENT-TYPE':<28}  PATH")
     print("-" * 72)
+
     for path in ENDPOINTS:
-        status, size, ctype = probe(args.base, path, args.timeout)
-        flag = ""
-        if status == 200 and path in ("/debug/users", "/.env", "/.env.bak"):
-            flag = "  <== INFO DISCLOSURE"
-        print(f"{str(status):>6}  {size:>8}  {str(ctype)[:28]:<28}  {path}{flag}")
+        status, size, content_type = probe(args.base, path, args.timeout)
+        note = ""
+        if status == 200 and path in SENSITIVE:
+            note = "  <== INFO DISCLOSURE"
+        print(f"{str(status):>6}  {size:>8}  {str(content_type)[:28]:<28}  {path}{note}")
         time.sleep(args.delay)
-    return 0
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    main()
