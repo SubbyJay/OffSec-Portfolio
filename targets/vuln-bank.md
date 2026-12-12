@@ -2,18 +2,23 @@
 
 - **Repository:** https://github.com/Commando-X/vuln-bank
 - **Type:** Deliberately vulnerable banking app (Web + REST API + GraphQL + LLM agent)
-- **How I run it:** locally, in Docker, on an isolated host. Nothing is tested over the
-  public internet.
-- **Base URL:** `http://localhost:5000`
+- **Primary (hosted) instance:** `https://vulnbank.org` — the public hosted build of this
+  app, which states it is "built to practice and teach application security testing."
+- **Local instance (for destructive/noisy tests):** `http://localhost:5001` via Docker
+  (host port remapped from 5000, which macOS reserves for AirPlay).
 
 ## Rules of Engagement
 
-- Testing is confined to **my own local instance**. The app is intentionally vulnerable and
-  licensed for educational use.
-- Automated tools (sqlmap, ffuf, Burp Intruder, garak, etc.) are allowed because I own the
-  instance — but I still note them so the methodology is reproducible.
-- Any secrets, tokens, or card numbers shown in evidence are from throwaway local test
-  accounts and are redacted where they could be confused for real data.
+`vulnbank.org` is a **shared** host, so I treat it as a considerate guest:
+
+- **Allowed on the hosted instance:** unauthenticated recon, reading disclosed data, and
+  testing within **my own registered accounts**.
+- **Reserved for a local instance only:** destructive actions (deleting/suspending accounts,
+  admin abuse), mass brute-force (e.g. the 3-digit PIN), race conditions, and DoS-level
+  automated scanning — these would affect other learners on the shared host.
+- Low request rate and an honest `User-Agent` on the hosted instance.
+- Any secrets, tokens, or card numbers shown in evidence come from this deliberately
+  vulnerable training app and are **redacted**.
 
 ## Setup
 
