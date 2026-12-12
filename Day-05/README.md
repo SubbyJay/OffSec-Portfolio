@@ -165,6 +165,22 @@ python3 scripts/bola_probe.py --base https://vulnbank.org \
 
 ---
 
+## Reproduce in Burp Suite
+
+1. **Log in as yourself** through Burp's browser so your token is in use.
+2. **Capture a self-read.** Find a request that returns *your own* data — e.g.
+   `GET /api/transactions?account_number=<yours>`, `GET /check_balance/<yours>`,
+   or `GET /api/v3/user/<your-id>` — and *Send to Repeater*.
+3. **Swap the object id.** Change the `account_number` (or the `/user/<id>`) to a
+   **second account you own**, leaving *your* `Authorization: Bearer` token
+   untouched. *Send*.
+4. You get the other account's transactions / balance / user object back → BOLA:
+   the server never checks the object belongs to the caller.
+
+> ROE: point it only at a second account you registered. Incrementing the id
+> across real users' records is the destructive version — not done on the shared
+> host.
+
 ## Impact & severity
 
 | | |

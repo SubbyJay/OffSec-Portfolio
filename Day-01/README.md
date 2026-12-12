@@ -163,7 +163,26 @@ agent should never have direct DB access.
 [`scripts/recon_probe.py`](./scripts/recon_probe.py) — read-only (GET) endpoint prober with a
 polite request delay and an honest User-Agent. `python3 -I scripts/recon_probe.py --help`.
 
-## 7. Lessons Learned
+## 7. Reproduce in Burp Suite
+
+Same findings, no command line — useful for a screenshot-style walkthrough.
+
+1. **Proxy the site.** In Burp, open the built-in browser (Proxy → *Open browser*)
+   and visit `https://vulnbank.org`. Requests populate **Proxy → HTTP history** and
+   **Target → Site map**.
+2. **Hit the sensitive paths with Repeater.** Right-click any request → *Send to
+   Repeater*. Change the path and *Send* for each of:
+   `/debug/users`, `/.env`, `/.env.bak`, `/api/ai/system-info`.
+   A `200` with a real body is the disclosure.
+3. **Active discovery (optional).** Send a base `GET /` to **Intruder**, mark the
+   path as the payload position (`GET /§§`), load a wordlist
+   (SecLists `Discovery/Web-Content/common.txt`), *Start attack*, and sort by
+   **Status** / **Length** to spot the `200`s.
+
+> ROE: confirming the endpoints respond is enough — don't pull the full ~1.6 MB
+> `/debug/users` dump of real users. Reading is view-only; no credentials abused.
+
+## 8. Lessons Learned
 
 - **Recon pays before exploitation** — three unauthenticated endpoints already yield admin
   credentials and the JWT signing secret, which short-circuit several later "days."

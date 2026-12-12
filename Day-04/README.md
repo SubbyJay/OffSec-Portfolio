@@ -121,7 +121,29 @@ S=00af85a8f47d41f7bfb9ce45ad1130aa; PW='Testpass123!'; U="jf_$(openssl rand -hex
 `forged token -> HTTP 200` is the proof. The `iat` is set a year in the past, so a
 `200` also re-confirms there is no expiry check (Finding B) in the same run.
 
-## 7. Lessons Learned
+## 7. Reproduce in Burp Suite
+
+Use the **JWT Editor** extension (Extensions → BApp Store → install *JWT Editor*).
+
+1. **Add the leaked key.** JWT Editor → *Keys* → *New Symmetric Key* →
+   *Generate*, then replace the `k` value with the base64url encoding of the
+   `JWT_SECRET` string from `/.env`. (The app uses the secret as a raw string HMAC
+   key, so `k = base64url(secret)`.)
+2. **Grab a real request.** Send an authenticated request such as
+   `GET /api/transactions` to Repeater — a **JSON Web Token** tab appears.
+3. **Tamper + sign.** In that tab edit the payload (flip `"is_admin"` to `true`,
+   or change `"user_id"`), click *Sign*, choose your symmetric key with `HS256`,
+   then *Send*. `HTTP 200` = the forged token is accepted.
+4. **No-expiry check.** Set `"iat"` to a timestamp ~a year ago, re-sign, *Send* →
+   still `200`, proving there's no `exp` enforcement.
+
+If the extension's key format is fiddly, [`scripts/jwt_forge.py`](./scripts/jwt_forge.py)
+does the same signing from the command line.
+
+> ROE: prove the admin token is *valid* (signature under your control); don't
+> exercise it against admin endpoints on the shared host.
+
+## 8. Lessons Learned
 
 - **HS256 + a leaked secret = game over.** The algorithm choice turns one file disclosure into a
   forge-any-user master key. This is why Day-01's `/.env` finding was scored so high.

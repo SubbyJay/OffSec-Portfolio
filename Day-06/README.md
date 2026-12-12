@@ -125,6 +125,24 @@ RESULT: VULNERABLE - mass assignment let a normal signup become admin
 
 ---
 
+## Reproduce in Burp Suite
+
+1. **Capture a signup.** Submit the register form through Burp and find
+   `POST /register` in **Proxy → HTTP history**.
+2. **Send to Repeater.**
+3. **Inject extra fields.** Add them to the JSON body next to username/password:
+   ```json
+   {"username":"admin_x","password":"Testpass123!","is_admin":true,"balance":1000000}
+   ```
+   *Send* → the `debug_data.fields_registered` list now includes `is_admin` and
+   `balance`.
+4. **Confirm it stuck.** Log in as that user, then
+   `GET /api/v3/user/<id>` in Repeater → `"is_admin": true`, `"balance": 1000000`.
+   A normal signup would show `false` / `1000`.
+
+> Compare against `/update_bio` (send `balance`/`is_admin` there) — it correctly
+> ignores them, which is how you show the flaw is specific to registration.
+
 ## Impact & severity
 
 | | |

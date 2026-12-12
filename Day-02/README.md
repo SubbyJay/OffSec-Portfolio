@@ -119,7 +119,23 @@ error-based injection.
 username **you** supply. Deliberately avoids `OR 1=1` so it only ever touches your own account.
 `python3 -I scripts/sqli_login.py --help`.
 
-## 7. Lessons Learned
+## 7. Reproduce in Burp Suite
+
+1. **Capture the login.** Proxy your browser through Burp and submit the login
+   form once. Find the `POST /login` request in **Proxy → HTTP history**.
+2. **Send to Repeater** (right-click → *Send to Repeater*).
+3. **Probe.** In the JSON body, set `"username":"sj_test_5ae23c'"` and *Send* →
+   `HTTP 500` echoing `... WHERE username='...'' AND password='...'`. That echoed
+   query is your injection confirmation (and tells you it's PostgreSQL).
+4. **Bypass.** Change it to `"username":"sj_test_5ae23c'-- -"` with any password
+   and *Send* → `HTTP 200` with a token. The `-- -` comments out the password
+   check.
+
+> ROE: use **your own** username only. The same payload shape (`admin'-- -`)
+> would yield an admin session, but that's someone else's account — reserved for
+> a local instance.
+
+## 8. Lessons Learned
 
 - An error message that echoes the query collapses the effort from "blind" to "trivial" — error
   verbosity is a force multiplier for the attacker.

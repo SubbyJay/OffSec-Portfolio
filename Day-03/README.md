@@ -91,7 +91,28 @@ and (in v1) echoing the secret to the client.
 **you** supply (your own), stops on first success, flags if v1 leaks the PIN, and rate-limits
 itself. `python3 -I scripts/pin_bruteforce.py --help`.
 
-## 7. Lessons Learned
+## 7. Reproduce in Burp Suite
+
+This is the textbook use case for **Burp Intruder**.
+
+1. **Finding A (no brute needed).** Send `POST /api/v1/forgot-password` with
+   `{"username":"<you>"}` through Repeater — the response's `debug_info.pin` hands
+   you the PIN directly.
+2. **Finding B — brute force v2/v3.**
+   - Trigger a reset for your own account, then capture the verify request
+     `POST /api/v2/reset-password` (with a dummy PIN) and *Send to Intruder*.
+   - **Positions:** clear all, then mark only the PIN value → `"pin":"§000§"`.
+   - **Payloads:** type *Numbers*, from `0` to `999`, step `1`, with *Min integer
+     digits = 3* (so you get `000`–`999`).
+   - *Start attack*, then sort results by **Status** or **Length** — the hit
+     returns the success message instead of `Invalid reset PIN`.
+3. Confirm takeover by logging in with the password you set.
+
+> ROE: brute-force is noisy — run it against **your own** account only. Mass
+> brute-forcing other usernames from `/debug/users` is reserved for a local
+> instance.
+
+## 8. Lessons Learned
 
 - **Keyspace is everything.** A 3-digit secret is not a secret; even perfect delivery can't save a
   1000-value space once rate limiting is missing.

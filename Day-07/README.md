@@ -128,6 +128,23 @@ The `new_balance` in the response is **1500** — the sender *gained* $500 from 
 
 ---
 
+## Reproduce in Burp Suite
+
+1. **Make a normal transfer** between two accounts you own, and capture
+   `POST /transfer` in **Proxy → HTTP history**.
+2. **Send to Repeater.**
+3. **Flip the sign.** Change the amount in the JSON body to a negative value:
+   ```json
+   {"to_account":"<other account>","amount":-500}
+   ```
+   *Send* → `{"message":"Transfer Completed","status":"success"}`.
+4. **Read both balances back** (`GET /api/v3/user/<id>` for each): your account is
+   **up** 500, the account you named is **down** 500 — the transfer ran backwards.
+
+> ROE: name only a second account you own as `to_account`. A negative transfer
+> "to" someone else's account number pulls *their* money — exactly the action
+> reserved for a local instance.
+
 ## Impact & severity
 
 | | |
