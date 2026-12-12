@@ -69,9 +69,9 @@ Status: ⏳ not started · 🔄 in progress · ✅ proven & written up
 | 7 | Token in localStorage / URL | CWE-522 | Day-04/10 | ⏳ |
 | 8 | BOLA — transaction history / balance / user object | API1 | Day-05 | ✅ |
 | 9 | BOLA — virtual cards & bill history | API1 | Day-05/13/14 | ⏳ |
-| 10 | Mass assignment — privilege escalation | API6 / A08 | Day-06 | ⏳ |
+| 10 | Mass assignment — privilege escalation | API6 / A08 | Day-06 | ✅ |
 | 11 | Mass assignment — card limit / exchange rate | API6 | Day-06/13 | ⏳ |
-| 12 | Excessive data exposure (BOPLA) | API3 | Day-06 | ⏳ |
+| 12 | Excessive data exposure (BOPLA) | API3 | Day-06 | ✅ |
 | 13 | Negative-amount transfers / no limits | CWE-840 | Day-07 | ⏳ |
 | 14 | Race conditions in transfers & funding | CWE-362 | Day-07 | ⏳ |
 | 15 | Unrestricted file upload | CWE-434 / A04 | Day-08 | ⏳ |

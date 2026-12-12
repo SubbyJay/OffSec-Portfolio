@@ -5,7 +5,7 @@
 
 ![Focus](https://img.shields.io/badge/Focus-Offensive%20Security-red?style=for-the-badge&logo=hackthebox&logoColor=white)
 ![Status](https://img.shields.io/badge/Status-In%20Progress-yellow?style=for-the-badge)
-![Days](https://img.shields.io/badge/Writeups-5%2F17-blue?style=for-the-badge)
+![Days](https://img.shields.io/badge/Writeups-6%2F17-blue?style=for-the-badge)
 ![Python](https://img.shields.io/badge/Python-3.x-3776AB?style=for-the-badge&logo=python&logoColor=white)
 
 > *"The best way to understand how to defend systems is to learn how to attack them — ethically and responsibly."*
@@ -58,7 +58,7 @@ proven and written up — the dates matter less than the evidence.
 | 03 | Weak password reset | 3-digit PIN brute force + PIN leak → ATO | ✅ | [View](./Day-03/README.md) |
 | 04 | JWT & session flaws | Token forgery via leaked secret, no expiry | ✅ | [View](./Day-04/README.md) |
 | 05 | BOLA / IDOR | Read any account's balance, transactions & user object | ✅ | [View](./Day-05/README.md) |
-| 06 | Mass assignment / BOPLA | Privilege escalation, card-limit & exchange-rate tampering | ⏳ | [View](./Day-06/README.md) |
+| 06 | Mass assignment / BOPLA | Register straight to admin + arbitrary balance; is_admin exposed | ✅ | [View](./Day-06/README.md) |
 | 07 | Transaction logic & race conditions | Negative transfers, concurrent balance updates | ⏳ | [View](./Day-07/README.md) |
 | 08 | File upload | Unrestricted upload, path traversal | ⏳ | [View](./Day-08/README.md) |
 | 09 | SSRF | `/upload_profile_picture_url` → internal & metadata endpoints | ⏳ | [View](./Day-09/README.md) |
@@ -85,7 +85,7 @@ Rows are added **only when a committed writeup proves them.**
 
 | Category | Skills |
 |---|---|
-| 🌐 Web & API | Recon, info-disclosure, **SQLi auth bypass**, **account takeover**, **JWT forgery**, auth brute-force, **BOLA / IDOR** *(Days 01–05)* |
+| 🌐 Web & API | Recon, info-disclosure, **SQLi auth bypass**, **account takeover**, **JWT forgery**, auth brute-force, **BOLA / IDOR**, **mass assignment → privesc** *(Days 01–06)* |
 | 🤖 AI / LLM red team | AI config/recon analysis *(Day-01; attacks Days 15–16)* |
 | 🔎 GraphQL | _added as findings land_ |
 | 🐍 Scripting | Python recon prober w/ argparse, rate-limiting *(Day-01)* |
