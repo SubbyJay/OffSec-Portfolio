@@ -62,7 +62,7 @@ Status: ⏳ not started · 🔄 in progress · ✅ proven & written up
 |---|---|---|---|---|
 | 1 | SQL injection in login | CWE-89 / API8, A03 | Day-02 | ✅ |
 | 2 | SQLi in biller / merchant lookups | CWE-89 | Day-02/12/14 | ⏳ |
-| 3 | Weak 3-digit PIN password reset | CWE-640 / A07 | Day-03 | ⏳ |
+| 3 | Weak 3-digit PIN password reset (+ v1 PIN leak) | CWE-640/307 / A07 | Day-03 | ✅ |
 | 4 | Username enumeration | CWE-204 | Day-03 | ⏳ |
 | 5 | Weak JWT / weak secret | CWE-347 | Day-04 | ⏳ |
 | 6 | No token expiry / server-side invalidation | CWE-613 | Day-04 | ⏳ |
