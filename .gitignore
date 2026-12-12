@@ -1,0 +1,18 @@
+# Environments / secrets
+.env
+*.pem
+*.key
+venv/
+.venv/
+__pycache__/
+*.pyc
+
+# Tool output / loot (keep curated evidence only)
+loot/
+*.tmp
+burp-project.burp
+nmap-*.xml
+
+# OS
+.DS_Store
+Thumbs.db

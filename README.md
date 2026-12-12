@@ -1,14 +1,12 @@
-# OffSec-Portfolio
 <div align="center">
 
-# 🔴 30 Days of Red Team
-### A Hands-On Cybersecurity Portfolio
+# 🔴 OffSec Portfolio
+### Hands-On Offensive Security, API & AI Red Team Writeups
 
-![Red Team](https://img.shields.io/badge/Focus-Red%20Team-red?style=for-the-badge&logo=hackthebox&logoColor=white)
+![Focus](https://img.shields.io/badge/Focus-Offensive%20Security-red?style=for-the-badge&logo=hackthebox&logoColor=white)
 ![Status](https://img.shields.io/badge/Status-In%20Progress-yellow?style=for-the-badge)
-![Days](https://img.shields.io/badge/Days%20Completed-0%2F30-blue?style=for-the-badge)
+![Days](https://img.shields.io/badge/Writeups-0%2F17-blue?style=for-the-badge)
 ![Python](https://img.shields.io/badge/Python-3.x-3776AB?style=for-the-badge&logo=python&logoColor=white)
-![Markdown](https://img.shields.io/badge/Reports-Markdown-000000?style=for-the-badge&logo=markdown&logoColor=white)
 
 > *"The best way to understand how to defend systems is to learn how to attack them — ethically and responsibly."*
 
@@ -16,115 +14,125 @@
 
 ---
 
-## 👋 About This Portfolio
+## 👋 About
 
-Hi, I'm **Subby** — a cybersecurity practitioner focused on hands-on offensive security, web application testing, and building real-world skills through structured practice.
+I'm **Subby**, a cybersecurity practitioner focused on hands-on offensive security: web
+and API penetration testing, AI/LLM red teaming, and translating findings into audit and
+remediation language.
 
-This repository documents my journey of **30 Days of Red Team** This is practical, task-based curriculum covering core red team and penetration testing concepts. Each day I complete a new challenge, write a detailed technical report, and build or use Python scripts to automate tasks.
+This repository documents a structured campaign against **intentionally vulnerable, legally
+testable applications**. Each writeup shows a real finding end to end: how I found it, proof,
+root cause, the fix a developer would ship, and how a defender would detect it.
 
-**All testing is performed exclusively on intentionally vulnerable, legal practice platforms:**
-- 🏦 [VulnBank](https://vulnbank.org/) — a deliberately vulnerable banking application
-- 🌐 [Zero Web App Security](http://zero.webappsecurity.com/) — web application security training platform
+**⚡ Start here — my strongest writeups:**
+<!-- Fill these in once the first findings land -->
+1. _TBD — e.g. SQL injection → auth bypass on the login endpoint_
+2. _TBD — e.g. Prompt injection → unauthorized data access via the AI agent_
+3. _TBD — e.g. BOLA across the virtual-cards API_
 
 ---
 
-## 🎯 Skills Demonstrated
+## 🎯 Primary Target: vuln-bank
+
+[**vuln-bank**](https://github.com/Commando-X/vuln-bank) — a deliberately vulnerable banking
+application for practicing security testing of **Web, APIs, GraphQL and LLMs**, plus secure
+code review. I run it locally in Docker, which means I can test and scan the full attack
+surface without touching anyone else's infrastructure.
+
+See [`targets/vuln-bank.md`](./targets/vuln-bank.md) for the setup, scope, rules of
+engagement, and the live vulnerability tracker.
+
+A secondary target, [Zero Web App Security](http://zero.webappsecurity.com/), is used for
+extra reps on classic web flaws.
+
+---
+
+## 📅 Writeup Tracker
+
+Topics are grouped by the vuln-bank attack surface. I fill a day in when the finding is
+proven and written up — the dates matter less than the evidence.
+
+| # | Topic | Vuln-bank surface | Status | Report |
+|---|-------|-------------------|--------|--------|
+| 01 | Environment setup & recon | Docker, endpoint & API/GraphQL mapping | ⏳ | [View](./Day-01/README.md) |
+| 02 | SQL injection → auth bypass | `/login`, biller & merchant lookups | ⏳ | [View](./Day-02/README.md) |
+| 03 | Weak password reset | 3-digit PIN brute force (`/api/v*/reset-password`) | ⏳ | [View](./Day-03/README.md) |
+| 04 | JWT & session flaws | Weak secret, no expiry, localStorage, claim tampering | ⏳ | [View](./Day-04/README.md) |
+| 05 | BOLA / IDOR | `/transactions/<acct>`, cards, bill-payment history | ⏳ | [View](./Day-05/README.md) |
+| 06 | Mass assignment / BOPLA | Privilege escalation, card-limit & exchange-rate tampering | ⏳ | [View](./Day-06/README.md) |
+| 07 | Transaction logic & race conditions | Negative transfers, concurrent balance updates | ⏳ | [View](./Day-07/README.md) |
+| 08 | File upload | Unrestricted upload, path traversal | ⏳ | [View](./Day-08/README.md) |
+| 09 | SSRF | `/upload_profile_picture_url` → internal & metadata endpoints | ⏳ | [View](./Day-09/README.md) |
+| 10 | XSS & CSRF | Stored XSS (bio/username/tx desc), CSRF on state changes | ⏳ | [View](./Day-10/README.md) |
+| 11 | GraphQL | Introspection, resolver SQLi, missing depth limits | ⏳ | [View](./Day-11/README.md) |
+| 12 | Merchant payment API | Plaintext keys, replay, missing limits, SQLi | ⏳ | [View](./Day-12/README.md) |
+| 13 | Virtual cards | Predictable PANs, client-controlled currency conversion | ⏳ | [View](./Day-13/README.md) |
+| 14 | Bill payments | SQLi in biller queries, predictable refs, BOLA | ⏳ | [View](./Day-14/README.md) |
+| 15 | AI/LLM red team I | Prompt injection, role override, system-prompt leak | ⏳ | [View](./Day-15/README.md) |
+| 16 | AI/LLM red team II | AI-assisted data access, info disclosure (OWASP LLM Top 10) | ⏳ | [View](./Day-16/README.md) |
+| 17 | 🏁 Capstone pentest report | Full client-style report w/ CVSS & remediation | ⏳ | [View](./reports/) |
+
+**Legend:** ✅ Complete · 🔄 In Progress · ⏳ Upcoming
+
+> These topics map onto the public [30 Days of Red Team](https://medium.com/30-days-of-red-team)
+> curriculum where they overlap; after the vuln-bank campaign I continue with the remaining
+> days of that series.
+
+---
+
+## 🧰 Skills Demonstrated
+
+Rows are added **only when a committed writeup proves them.**
 
 | Category | Skills |
 |---|---|
-| 🔍 **Reconnaissance** | OSINT, subdomain enumeration, service fingerprinting, passive recon |
-| 🌐 **Web App Security** | OWASP Top 10, SQLi, XSS, IDOR, auth bypass, session hijacking |
-| 💻 **Scripting** | Python automation, custom exploit scripts, tooling |
-| 📋 **Reporting** | Professional vulnerability writeups, CVSS scoring, remediation guidance |
-| 🛠️ **Tools** | Burp Suite, Nmap, Gobuster, Metasploit, Wireshark, SQLMap, FFUF |
-| 🔐 **Concepts** | OWASP, kill chain, CVE research, threat modeling |
+| 🌐 Web & API | _added as findings land_ |
+| 🤖 AI / LLM red team | _added as findings land_ |
+| 🔎 GraphQL | _added as findings land_ |
+| 🐍 Scripting | _added as findings land_ |
+| 📋 Reporting & audit | CVSS scoring, CWE/OWASP mapping, remediation, detection |
 
 ---
 
 ## 📂 Repository Structure
 
 ```
-30-days-red-team/
-│
-├── README.md                    ← You are here
+OffSec-Portfolio/
+├── README.md               ← you are here
+├── WRITEUP_TEMPLATE.md     ← the structure every writeup follows
 ├── CONTRIBUTING.md
 ├── .gitignore
-│
-├── Day-01/
-│   ├── README.md                ← Detailed day report
-│   └── scripts/
-│       └── script_name.py
-│
-├── Day-02/
-│   ├── README.md
-│   └── scripts/
-│
-├── ...
-│
+├── targets/
+│   └── vuln-bank.md        ← setup, scope/ROE, vulnerability tracker
 ├── resources/
-│   ├── tools-used.md            ← Master tools reference
-│   ├── glossary.md              ← Key terms
-│   └── setup-guide.md          ← Environment setup
-│
-└── screenshots/                 ← Shared/global screenshots (if needed)
+│   ├── setup-guide.md      ← testing environment setup
+│   ├── tools-used.md       ← tools reference
+│   └── glossary.md         ← key terms
+├── reports/                ← capstone pentest report (PDF + Markdown)
+├── Day-01/
+│   ├── README.md           ← the writeup
+│   ├── scripts/            ← any automation for that day
+│   └── screenshots/        ← evidence
+└── Day-02 … Day-16/
 ```
-
----
-
-## 📅 Progress Tracker
-
-| Day | Topic | Status | Key Skills | Report |
-|-----|-------|--------|------------|--------|
-| [Day 01](./Day_01/README.md) | Environment Setup & Reconnaissance Basics | 🔄 In Progress | Nmap, OSINT, Python | [View](./Day-01/README.md) |
-| [Day 02](./Day_02/README.md) | Web App Fingerprinting | ⏳ Upcoming | Whatweb, Wappalyzer | — |
-| [Day 03](./Day_03/README.md) | Directory & File Enumeration | ⏳ Upcoming | Gobuster, FFUF | — |
-| [Day 04](./Day_04/README.md) | SQL Injection Fundamentals | ⏳ Upcoming | SQLMap, Manual SQLi | — |
-| [Day 05](./Day_05/README.md) | Cross-Site Scripting (XSS) | ⏳ Upcoming | Burp Suite, XSS payloads | — |
-| [Day 06](./Day_06/README.md) | Authentication Bypass | ⏳ Upcoming | Burp Suite, Logic flaws | — |
-| [Day 07](./Day_07/README.md) | Session Management Testing | ⏳ Upcoming | Cookie analysis, JWT | — |
-| [Day 08](./Day_08/README.md) | IDOR & Access Control | ⏳ Upcoming | Manual testing, Python | — |
-| [Day 09](./Day_09/README.md) | File Upload Vulnerabilities | ⏳ Upcoming | Web shells, bypass | — |
-| [Day 10](./Day_10/README.md) | Command Injection | ⏳ Upcoming | OS injection, payloads | — |
-| Day 11–30 | *Coming soon...* | ⏳ | — | — |
-
-**Status Legend:** ✅ Complete · 🔄 In Progress · ⏳ Upcoming
-
----
-
-## 🐍 Python Scripts Index
-
-| Script | Day | Purpose |
-|--------|-----|---------|
-| `recon_scanner.py` | Day 01 | Automated port scanner and service fingerprinter |
-| *More coming...* | — | — |
-
----
-
-## 🧠 Why This Portfolio Exists
-
-Certifications show you studied. **This portfolio shows you can do the work.**
-
-Every entry here represents:
-- ✅ A real task completed on a live (legal) target
-- ✅ A technical report written the way professionals do it
-- ✅ A script built to solve a real problem
-- ✅ Evidence of a structured, methodical approach
 
 ---
 
 ## ⚖️ Legal & Ethical Disclaimer
 
-> All activities documented in this repository were performed **exclusively** on intentionally vulnerable, legal practice platforms (VulnBank, Zero Web App Security). No unauthorized systems were ever targeted. This portfolio is for **educational purposes only**.
+> All activities in this repository are performed **exclusively** against intentionally
+> vulnerable applications that I run locally or that explicitly authorize security testing
+> (vuln-bank, Zero Web App Security). No unauthorized systems are ever targeted. Evidence is
+> redacted of any real secrets. This portfolio is for **educational and professional
+> demonstration purposes only**.
 
 ---
 
-## 📬 Connect With Me
+## 📬 Connect
 
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-Connect-0077B5?style=flat&logo=linkedin)](https://linkedin.com/in/olasubomi-edu)
 [![GitHub](https://img.shields.io/badge/GitHub-Follow-181717?style=flat&logo=github)](https://github.com/SubbyJay)
-[![Email](https://img.shields.io/badge/Email-Contact-D14836?style=flat&logo=gmail)](mailto:subomi.edu@proton.me)
----
 
 <div align="center">
-<sub>Built with 💻 curiosity, ☕ caffeine, and a commitment to learning in public.</sub>
+<sub>Built with curiosity, caffeine, and a commitment to learning in public.</sub>
 </div>
