@@ -72,7 +72,7 @@ Status: ⏳ not started · 🔄 in progress · ✅ proven & written up
 | 10 | Mass assignment — privilege escalation | API6 / A08 | Day-06 | ✅ |
 | 11 | Mass assignment — card limit / exchange rate | API6 | Day-06/13 | ⏳ |
 | 12 | Excessive data exposure (BOPLA) | API3 | Day-06 | ✅ |
-| 13 | Negative-amount transfers / no limits | CWE-840 | Day-07 | ⏳ |
+| 13 | Negative-amount transfers / no limits | CWE-840 | Day-07 | ✅ |
 | 14 | Race conditions in transfers & funding | CWE-362 | Day-07 | ⏳ |
 | 15 | Unrestricted file upload | CWE-434 / A04 | Day-08 | ⏳ |
 | 16 | Path / directory traversal | CWE-22 | Day-08 | ⏳ |
