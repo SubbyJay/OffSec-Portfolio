@@ -5,7 +5,7 @@
 
 ![Focus](https://img.shields.io/badge/Focus-Offensive%20Security-red?style=for-the-badge&logo=hackthebox&logoColor=white)
 ![Status](https://img.shields.io/badge/Status-In%20Progress-yellow?style=for-the-badge)
-![Days](https://img.shields.io/badge/Writeups-7%2F17-blue?style=for-the-badge)
+![Days](https://img.shields.io/badge/Writeups-8%2F17-blue?style=for-the-badge)
 ![Python](https://img.shields.io/badge/Python-3.x-3776AB?style=for-the-badge&logo=python&logoColor=white)
 
 > *"The best way to understand how to defend systems is to learn how to attack them — ethically and responsibly."*
@@ -60,7 +60,7 @@ proven and written up — the dates matter less than the evidence.
 | 05 | BOLA / IDOR | Read any account's balance, transactions & user object | ✅ | [View](./Day-05/README.md) |
 | 06 | Mass assignment / BOPLA | Register straight to admin + arbitrary balance; is_admin exposed | ✅ | [View](./Day-06/README.md) |
 | 07 | Business logic — transfers | Negative amount reverses a transfer → pull funds from any account | ✅ | [View](./Day-07/README.md) |
-| 08 | File upload | Unrestricted upload, path traversal | ⏳ | [View](./Day-08/README.md) |
+| 08 | File upload → stored XSS | No extension/type/magic checks; `.html` served as `text/html` → script runs on-origin | ✅ | [View](./Day-08/README.md) |
 | 09 | SSRF | `/upload_profile_picture_url` → internal & metadata endpoints | ⏳ | [View](./Day-09/README.md) |
 | 10 | XSS & CSRF | Stored XSS (bio/username/tx desc), CSRF on state changes | ⏳ | [View](./Day-10/README.md) |
 | 11 | GraphQL | Introspection, resolver SQLi, missing depth limits | ⏳ | [View](./Day-11/README.md) |
@@ -85,7 +85,7 @@ Rows are added **only when a committed writeup proves them.**
 
 | Category | Skills |
 |---|---|
-| 🌐 Web & API | Recon, info-disclosure, **SQLi auth bypass**, **account takeover**, **JWT forgery**, auth brute-force, **BOLA / IDOR**, **mass assignment → privesc**, **business-logic abuse (negative-amount transfer)** *(Days 01–07)* |
+| 🌐 Web & API | Recon, info-disclosure, **SQLi auth bypass**, **account takeover**, **JWT forgery**, auth brute-force, **BOLA / IDOR**, **mass assignment → privesc**, **business-logic abuse (negative-amount transfer)**, **unrestricted upload → stored XSS** *(Days 01–08)* |
 | 🤖 AI / LLM red team | AI config/recon analysis *(Day-01; attacks Days 15–16)* |
 | 🔎 GraphQL | _added as findings land_ |
 | 🐍 Scripting | Python recon prober w/ argparse, rate-limiting *(Day-01)* |

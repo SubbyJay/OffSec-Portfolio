@@ -74,7 +74,7 @@ Status: ⏳ not started · 🔄 in progress · ✅ proven & written up
 | 12 | Excessive data exposure (BOPLA) | API3 | Day-06 | ✅ |
 | 13 | Negative-amount transfers / no limits | CWE-840 | Day-07 | ✅ |
 | 14 | Race conditions in transfers & funding | CWE-362 | Day-07 | ⏳ |
-| 15 | Unrestricted file upload | CWE-434 / A04 | Day-08 | ⏳ |
+| 15 | Unrestricted file upload | CWE-434 / A04 | Day-08 | ✅ |
 | 16 | Path / directory traversal | CWE-22 | Day-08 | ⏳ |
 | 17 | SSRF via profile-picture URL import | CWE-918 / A10 | Day-09 | ⏳ |
 | 18 | Stored XSS (bio / username / tx desc) | CWE-79 / A03 | Day-10 | ⏳ |
