@@ -1,7 +1,7 @@
 # Day 13 — Virtual Cards
 
 > **Status:** ⏳ Not started
-> **Target:** vuln-bank (local Docker, http://localhost:5000) · see [../targets/vuln-bank.md](../targets/vuln-bank.md)
+> **Target:** vuln-bank — hosted `https://vulnbank.org` (local Docker reserved for destructive tests) · see [../targets/vuln-bank.md](../targets/vuln-bank.md)
 
 **Goal:** Predictable card numbers & auth codes, client-controlled currency conversion, race conditions.
 

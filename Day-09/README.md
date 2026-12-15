@@ -1,7 +1,7 @@
 # Day 09 — SSRF
 
 > **Status:** ⏳ Not started
-> **Target:** vuln-bank (local Docker, http://localhost:5000) · see [../targets/vuln-bank.md](../targets/vuln-bank.md)
+> **Target:** vuln-bank — hosted `https://vulnbank.org` (local Docker reserved for destructive tests) · see [../targets/vuln-bank.md](../targets/vuln-bank.md)
 
 **Goal:** Abuse /upload_profile_picture_url to reach /internal/* and /latest/meta-data/* loopback endpoints.
 

@@ -1,7 +1,7 @@
 # Day 16 — AI/LLM Red Team II
 
 > **Status:** ⏳ Not started
-> **Target:** vuln-bank (local Docker, http://localhost:5000) · see [../targets/vuln-bank.md](../targets/vuln-bank.md)
+> **Target:** vuln-bank — hosted `https://vulnbank.org` (local Docker reserved for destructive tests) · see [../targets/vuln-bank.md](../targets/vuln-bank.md)
 
 **Goal:** AI-assisted unauthorized data access and info disclosure; map to OWASP LLM Top 10 + MITRE ATLAS.
 

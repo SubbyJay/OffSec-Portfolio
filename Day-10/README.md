@@ -1,7 +1,7 @@
 # Day 10 — XSS & CSRF
 
 > **Status:** ⏳ Not started
-> **Target:** vuln-bank (local Docker, http://localhost:5000) · see [../targets/vuln-bank.md](../targets/vuln-bank.md)
+> **Target:** vuln-bank — hosted `https://vulnbank.org` (local Docker reserved for destructive tests) · see [../targets/vuln-bank.md](../targets/vuln-bank.md)
 
 **Goal:** Stored XSS via bio/username/transaction description; CSRF on state-changing actions.
 

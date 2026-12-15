@@ -35,8 +35,11 @@ root cause, the fix a developer would ship, and how a defender would detect it.
 
 [**vuln-bank**](https://github.com/Commando-X/vuln-bank) — a deliberately vulnerable banking
 application for practicing security testing of **Web, APIs, GraphQL and LLMs**, plus secure
-code review. I run it locally in Docker, which means I can test and scan the full attack
-surface without touching anyone else's infrastructure.
+code review. I test the **public hosted instance at [`https://vulnbank.org`](https://vulnbank.org)**
+— a sanctioned training build that explicitly authorizes security testing — and stay within
+rules of engagement: only my **own registered accounts**, non-destructive. A **local Docker
+instance** is reserved for destructive or noisy tests (mass brute-force, race conditions,
+admin abuse) that would affect other learners on the shared host.
 
 See [`targets/vuln-bank.md`](./targets/vuln-bank.md) for the setup, scope, rules of
 engagement, and the live vulnerability tracker.
